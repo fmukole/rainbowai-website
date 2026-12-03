@@ -1,0 +1,6 @@
+node_modules
+dist
+.env*
+# Original full-size photos stay on this computer; the web versions are in public/images
+photo-sources
+.claude/settings.local.json

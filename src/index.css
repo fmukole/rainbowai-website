@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    @apply bg-navy font-body text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 2px solid #20B6AA;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection { background: #7047C9; color: #fff; }
+  /* Let grid items shrink below their content's natural width (prevents sideways scroll on phones). */
+  .grid > * { min-width: 0; }
+}
+
+@layer components {
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    @apply not-sr-only fixed left-4 top-4 z-[100] rounded-full bg-white px-5 py-3 text-sm font-semibold text-navy;
+  }
+
+  .container-site {
+    @apply mx-auto w-full max-w-site px-6 sm:px-10 lg:px-14;
+  }
+
+  /* Buttons: pill shaped, solid colours, no gradients. */
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[0.95rem] font-medium transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply bg-purple text-white hover:bg-purple-deep;
+  }
+  .btn-outline-light {
+    @apply border border-white/35 text-white hover:border-white hover:bg-white/5;
+  }
+  .btn-outline-dark {
+    @apply border border-navy/25 text-navy hover:border-navy hover:bg-navy/5;
+  }
+  .btn-white {
+    @apply bg-white text-navy hover:bg-mist;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-[44px] items-center gap-1.5 font-medium underline decoration-1 underline-offset-[6px] transition-colors;
+  }
+
+  .nav-pill {
+    @apply inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3.5 text-[0.92rem] text-white/80 transition-colors hover:text-white;
+  }
+  .nav-pill-active {
+    @apply bg-purple text-white;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10;
+  }
+
+  .frame {
+    @apply relative overflow-hidden rounded-[1.25rem] bg-night sm:rounded-frame;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 0 6px rgba(255, 255, 255, 0.035), 0 30px 80px -20px rgba(8, 10, 30, 0.7);
+  }
+
+  .section { @apply py-16 sm:py-20 lg:py-24; }
+
+  /* Section label: short rainbow dash + text */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-sm font-semibold;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-[3px] w-7 rounded-full bg-rainbow;
+  }
+
+  /* Cards: depth and a gradient edge that appears on hover */
+  .card-lift {
+    @apply relative transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-lift;
+  }
+  .card-edge {
+    @apply relative;
+  }
+  .card-edge::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-6 top-0 h-[3px] rounded-b-full opacity-0 transition-opacity duration-300;
+    background: linear-gradient(90deg, #7047C9, #3485E8, #20B6AA, #E88A45, #D95C91);
+  }
+  .card-edge:hover::after,
+  .card-edge:focus-within::after {
+    @apply opacity-100;
+  }
+
+  /* Highlighted keyword: coloured underline that sits behind the text */
+  .mark {
+    background-image: linear-gradient(90deg, rgba(112, 71, 201, 0.35), rgba(32, 182, 170, 0.35));
+    background-size: 100% 0.32em;
+    background-position: 0 92%;
+    background-repeat: no-repeat;
+  }
+
+  /* Glass chip used for floating interface fragments on dark heroes */
+  .glass {
+    @apply rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-md;
+  }
+
+  .lead { @apply text-lg leading-relaxed sm:text-xl; }
+
+  .text-spectrum {
+    @apply bg-spectrum bg-clip-text text-transparent;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium;
+  }
+}
+
+/* AI tools slider: two copies of the list scroll left continuously. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.5rem)); }
+}
+.marquee-track { animation: marquee 55s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none !important; }
+  .animate-float, .animate-float-slow, .animate-pulse-dot, .animate-typing { animation: none !important; }
+  .card-lift:hover { transform: none; }
+}
+
+/* Soft colour glows behind dark framed sections. Decorative only. */
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* ===== Motion kit ===== */
+/* Pointer-following light on any [data-spot] surface (vars set by MotionDirector). */
+[data-spot] { position: relative; isolation: isolate; }
+[data-spot]::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px), rgba(169, 139, 240, 0.22), transparent 60%);
+  transition: opacity .3s;
+}
+/* Gradient border that lights up near the pointer */
+.spot-border { position: relative; }
+.spot-border::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx, -500px) var(--my, -500px), #A98BF0, #6FD6CD 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+[data-tilt] { transition: transform .25s ease-out; transform-style: preserve-3d; will-change: transform; }
+.btn-primary { transition: background-color .2s, transform .25s cubic-bezier(.2,.8,.2,1); }
+
+/* Orbits (services constellation) */
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spin-rev { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+.orbit-spin { animation: spin 60s linear infinite; }
+.orbit-counter { animation: spin-rev 60s linear infinite; }
+.orbit-wrap:hover .orbit-spin, .orbit-wrap:hover .orbit-counter, .orbit-wrap:focus-within .orbit-spin, .orbit-wrap:focus-within .orbit-counter { animation-play-state: paused; }
+.spin-slow { animation: spin 22s linear infinite; }
+
+/* Huge outlined words drifting behind a hero */
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.drift { animation: drift 40s linear infinite; }
+.text-outline { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.16); }
+.text-outline-dark { color: transparent; -webkit-text-stroke: 1.2px rgba(21,28,53,0.5); }
+
+/* Radar pulses (contact) */
+@keyframes radar { 0% { transform: scale(.2); opacity: .9; } 100% { transform: scale(1); opacity: 0; } }
+.radar-ring { animation: radar 4s cubic-bezier(.2,.6,.3,1) infinite; }
+
+/* Blueprint grid that slowly pans (consultation) */
+@keyframes pan { to { background-position: 48px 48px, 48px 48px, 12px 12px, 12px 12px; } }
+.blueprint {
+  background-image:
+    linear-gradient(rgba(125,179,242,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(125,179,242,.16) 1px, transparent 1px),
+    linear-gradient(rgba(125,179,242,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(125,179,242,.06) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+  animation: pan 6s linear infinite;
+}
+.draw-path { stroke-dasharray: 1600; stroke-dashoffset: 1600; animation: draw 3.2s .4s cubic-bezier(.6,0,.2,1) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Console (solutions) */
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+.scanline { animation: scan 6s linear infinite; }
+.matrix-dots { background-image: radial-gradient(rgba(112,100,242,.35) 1px, transparent 1.2px); background-size: 18px 18px; }
+
+/* Industry accordion: panels grow on hover / focus */
+.acc { transition: flex-grow .7s cubic-bezier(.2,.8,.2,1); flex-grow: 1; }
+.acc-row:hover .acc, .acc-row:focus-within .acc { flex-grow: .7; }
+.acc-row .acc:hover, .acc-row .acc:focus-within { flex-grow: 3.2; }
+.acc .acc-more { opacity: 0; transform: translateY(12px); transition: opacity .4s .15s, transform .5s .15s; }
+.acc:hover .acc-more, .acc:focus-within .acc-more { opacity: 1; transform: none; }
+.acc .acc-title { writing-mode: vertical-rl; transform: rotate(180deg); transition: opacity .3s; }
+.acc:hover .acc-title, .acc:focus-within .acc-title { opacity: 0; }
+
+/* Sticky stacking cards (services index) */
+.stack-card { position: sticky; }
+
+/* Shimmer sweep over a surface */
+@keyframes sheen { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+.sheen::after { content: ''; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); animation: sheen 5s ease-in-out infinite; pointer-events: none; }
+
+/* Animated spectrum gradient text */
+@keyframes hue { to { background-position: 200% center; } }
+.text-flow { background: linear-gradient(90deg, #A98BF0, #7DB3F2, #6FD6CD, #F3B282, #EC97BA, #A98BF0); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: hue 6s linear infinite; }
+
+/* Reading progress (articles) */
+.drop-cap > p:first-child::first-letter, .drop-cap > .no-cap + p::first-letter { float: left; font-family: Outfit, sans-serif; font-size: 4.2em; line-height: .85; padding: .08em .12em 0 0; color: #7047C9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-spin, .orbit-counter, .spin-slow, .drift, .radar-ring, .blueprint, .caret, .scanline, .sheen::after, .text-flow { animation: none !important; }
+  .draw-path { animation: none; stroke-dashoffset: 0; }
+  [data-tilt] { transform: none !important; }
+}

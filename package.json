@@ -1,0 +1,33 @@
+{
+  "name": "rainbowai-website",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite-react-ssg build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "prebuild": "node scripts/sitemap.mjs",
+    "deploy:github": "node scripts/deploy-github.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.85.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^6.30.6",
+    "vite-react-ssg": "^0.9.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "autoprefixer": "^10.7.1",
+    "axe-core": "^4.14.1",
+    "postcss": "^8.5.34",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.4.0"
+  }
+}
