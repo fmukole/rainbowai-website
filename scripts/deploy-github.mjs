@@ -10,6 +10,8 @@ const env = { ...process.env, BASE_PATH: '/rainbowai-website/', SITE_URL: 'https
 
 run('npm run build', { env })
 fs.writeFileSync('dist/.nojekyll', '')
+// Stop Vercel trying to build this branch (it holds finished files, not source).
+fs.writeFileSync('dist/vercel.json', JSON.stringify({ git: { deploymentEnabled: false } }))
 const remote = execSync('git remote get-url origin').toString().trim()
 const opts = { cwd: 'dist' }
 fs.rmSync('dist/.git', { recursive: true, force: true })
