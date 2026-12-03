@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /__forms.html
+
+Sitemap: https://fmukole.github.io/rainbowai-website/sitemap.xml
